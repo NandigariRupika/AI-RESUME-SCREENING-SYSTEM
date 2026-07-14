@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>AI Resume Matching Results</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+    <th>Candidate Name</th>
+    <th>Job Title</th>
+    <th>Company</th>
+    <th>Match Score</th>
+    <th>Matched Skills</th>
+    <th>Missing Skills</th>
+</tr>
+
+
+{% for result in results %}
+
+<tr>
+
+    <td>
+        {{ result.resume.name }}
+    </td>
+
+
+    <td>
+        {{ result.job.title }}
+    </td>
+
+
+    <td>
+        {{ result.job.company }}
+    </td>
+
+
+    <td>
+        {{ result.score }} %
+    </td>
+
+
+    <td>
+        {{ result.matched_skills }}
+    </td>
+
+
+    <td>
+        {{ result.missing_skills }}
+    </td>
+
+</tr>
+
+
+{% empty %}
+
+<tr>
+    <td colspan="6">
+        No matching results found
+    </td>
+</tr>
+
+{% endfor %}
+
+
+</table>
+
+
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Available Jobs</h2>
+
+<a href="{% url 'create_job' %}">
+    Add Job
+</a>
+
+<br><br>
+
+<table border="1">
+
+<tr>
+    <th>Title</th>
+    <th>Company</th>
+    <th>Skills</th>
+</tr>
+
+
+{% for job in jobs %}
+
+<tr>
+    <td>{{ job.title }}</td>
+    <td>{{ job.company }}</td>
+    <td>{{ job.required_skills }}</td>
+</tr>
+
+{% empty %}
+
+<tr>
+    <td>No Jobs Found</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+
+{% endblock %}
